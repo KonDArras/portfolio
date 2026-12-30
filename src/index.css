@@ -56,11 +56,12 @@ h1{font-size:clamp(46px,8.2vw,124px);font-weight:900;line-height:.9;letter-spaci
 .dive svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .dive path{fill:none;vector-effect:non-scaling-stroke;stroke-width:3;stroke:var(--foam)}.dive .water{fill:#1b837d80;stroke:none}
 .dive .turn{stroke:#ff8a5c;stroke-dasharray:4 9;opacity:0;transition:opacity .3s}.failed .turn{opacity:1;stroke-dasharray:none}
-.stops li{position:absolute}.stops button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--foam);font:600 17px/1.1 Commissioner,sans-serif;white-space:nowrap;text-indent:34px;text-align:left}
+.stops li{position:absolute}.stops button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--foam);font:600 17px/78px Commissioner,sans-serif;white-space:nowrap;text-indent:34px;text-align:left}
 .stops button::before{content:"";position:absolute;left:15px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--mid);border:3px solid var(--foam);box-sizing:border-box}
 .stops li:last-child button{text-indent:0;text-align:right;direction:rtl;padding-right:36px}
 .stops li:nth-child(-n+4) button{text-indent:0;direction:rtl;text-align:right;padding:0 36px 0 0}.stops li:first-child button{direction:ltr;text-indent:34px;padding:0;text-align:left}
-.stops li:nth-child(4) button,.stops li:nth-child(5) button{line-height:78px}
+/* Labels sit under the line, except at the surface, where they sit above it. */
+.stops li:first-child button,.stops li:last-child button{line-height:10px;padding-bottom:34px}
 .here{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--buoy);border:4px solid #fff;transition:left .5s,top .5s;left:47%;top:84%;pointer-events:none}
 #scrub{width:100%;height:44px;margin-top:20px;accent-color:#ff7a45;cursor:grab}
 .step{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:0 40px;margin-top:14px;min-height:130px}
@@ -92,7 +93,7 @@ footer{padding-top:clamp(90px,12vw,190px)}
   body{font-size:17px}.two,.step,.layers li,.log>li,.deep dl{grid-template-columns:minmax(0,1fr)}
   .step .what,.layers .items{grid-column:1;grid-row:auto;margin-top:10px}.step{min-height:220px;align-content:start}
   #diver{width:26px;margin-left:-12px;top:calc(var(--y,44vh) - 33px)}#depth{margin-left:-20px;width:44px;text-align:center;top:calc(var(--y,44vh) + 40px);font-size:19px;background:var(--ink)}
-  #tags b{left:-15px;width:33px}.who{grid-template-columns:minmax(0,1fr)}.lens{order:-1}.sky{padding-top:12px}nav{gap:0 18px}
+  #tags b{left:-15px;width:33px}.who{grid-template-columns:minmax(0,1fr)}.lens{order:-1}.sky{padding-top:12px}nav{gap:0 8px;justify-content:space-between;margin-left:-38px;font-size:clamp(14px,3.9vw,17px)}
   .float{width:52px;margin-top:-66px;left:0}
   .stops button{font-size:0!important}
 }

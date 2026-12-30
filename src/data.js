@@ -64,15 +64,15 @@ export const offHours = "Freediving, triathlon, hiking and brewing beer. Tree hu
 
 // x and y are percent of the drawing: x is time, y is depth.
 export const release = [
-  { x: 4, y: 8, dive: "Brief the dive", ship: "Agree the state", text: "Terraform state lives in a remote backend with a lock, one per environment. Everyone looks at the same plan." },
+  { x: 4, y: 12, dive: "Brief the dive", ship: "Agree the state", text: "Terraform state lives in a remote backend with a lock, one per environment. Everyone looks at the same plan." },
   { x: 19, y: 30, dive: "Equalise early", ship: "Fail fast", text: "Lint and unit tests run before anything touches real infrastructure. If it hurts at five metres, you stop at five metres." },
   { x: 34, y: 58, dive: "Follow one line", ship: "Build once", text: "One artifact is built, and that same artifact moves through every environment. Nothing is rebuilt on the way." },
   { x: 47, y: 84, dive: "Check before the turn", ship: "Read the diff", text: "The pipeline runs the plan, and a person reads it. The diff is the code review." },
   { x: 57, y: 92, dive: "Touch the plate", ship: "Apply", text: "The change goes in. This is the shortest part, because everything above made it boring." },
   { x: 77, y: 46, dive: "Come up slowly", ship: "Verify", text: "Health checks, alarms and compliance rules are watched while traffic returns." },
-  { x: 95, y: 8, dive: "Signal that you're OK", ship: "Released", text: "A dive only counts once the diver surfaces and gives the OK sign. A release only counts once it's healthy." },
+  { x: 95, y: 12, dive: "Signal that you're OK", ship: "Released", text: "A dive only counts once the diver surfaces and gives the OK sign. A release only counts once it's healthy." },
 ];
-export const abort = { x: 74, y: 8, dive: "Turn early", ship: "Roll back", text: "Something is wrong, so we go straight up. Rollback is a stage in the pipeline, tested like the others. Nobody opens an SSH session at 2am." };
+export const abort = { x: 74, y: 12, dive: "Turn early", ship: "Roll back", text: "Something is wrong, so we go straight up. Rollback is a stage in the pipeline, tested like the others. Nobody opens an SSH session at 2am." };
 
 export const guides = [
   { title: "Terraform state, without the 3am page", points: [
