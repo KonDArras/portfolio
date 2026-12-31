@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- Built by scripts/progress.mjs from PROGRESS.md and YOUR-STEPS.md. Don't edit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio: progress</title>
+<link rel="icon" href="public/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e4ecfa;--card:#f7faff;--ink:#0a1733;--soft:#46597c;--main:#27509b;--line:#b5c5e2;--accent:#c97a12;--accent-ink:#8a4f00;--empty:#f7faff}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1733;--card:#11254d;--ink:#e4ecfa;--soft:#a9bbdc;--main:#8fb4f5;--line:#2d477a;--accent:#ffb454;--accent-ink:#ffb454;--empty:#11254d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Archivo,system-ui,sans-serif}
+.wrap{max-width:74rem;margin:auto;padding:clamp(1.25rem,4vw,3rem)}
+a{color:var(--main);text-underline-offset:.2em}
+code{font-size:.88em;overflow-wrap:anywhere}
+pre{overflow-x:auto;padding:.75rem;border:1px solid var(--line);border-radius:6px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,p,ul,ol{margin:0}
+h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em}
+header{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:end}
+.brand{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;font-weight:600}
+.brand svg{width:2.4rem;height:2.4rem}
+h1{font-size:clamp(5rem,15vw,10rem);font-weight:650;line-height:.8;letter-spacing:-.06em;color:var(--main);font-variant-numeric:tabular-nums}
+h1 span{display:block;margin-top:1.1rem;font-size:1.05rem;letter-spacing:0;line-height:1.3;color:var(--ink);font-weight:500}
+.now{max-width:62ch;font-size:1.08rem}
+.track{display:flex;gap:.7rem;margin:2.75rem 0 3rem}
+.track a{flex:var(--n) 1 0;min-width:0;color:inherit;text-decoration:none}
+.cells{display:flex;gap:2px;height:3.2rem}
+.cells i{flex:1;background:var(--empty);border:1px solid var(--line);border-radius:2px;transition:transform .15s}
+.cells i.x{background:var(--main);border-color:var(--main)}
+.cells i.next{background:var(--accent);border-color:var(--accent)}
+.track a:hover i{transform:scaleY(1.12)}
+.track small{display:block;margin-top:.5rem;font-size:.82rem;line-height:1.25;color:var(--soft);hyphens:auto;overflow-wrap:break-word}
+.track b{display:block;color:var(--ink);font-size:1rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:1rem 0}
+input[type=search]{flex:1 1 14rem;min-width:0;font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:6px;padding:.55rem .8rem}
+label{display:flex;gap:.45rem;align-items:center;cursor:pointer}
+input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--main)}
+.stage{background:var(--card);border-radius:8px;margin-bottom:.5rem}
+summary{cursor:pointer}
+.stage>summary{display:grid;grid-template-columns:2rem 1fr auto;gap:.1rem .5rem;padding:.9rem 1.1rem;list-style:none}
+.stage>summary::-webkit-details-marker{display:none}
+.stage .num{font-size:1.25rem;font-weight:650;color:var(--main);line-height:1.3}
+.stage strong{font-size:1.12rem;font-weight:600}
+.stage .builds{grid-column:2/-1;color:var(--soft);font-size:.94rem}
+.state{font-size:.88rem;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:.15rem}
+.doing .state,.isnext .state{color:var(--accent-ink);font-weight:600}
+.body{padding:0 1.1rem 1.1rem 3.6rem}
+.note{font-size:.94rem;margin-bottom:.7rem}
+.steps{list-style:none;padding:0}
+.steps li{display:grid;grid-template-columns:1.2rem 2.4rem 1fr;gap:.4rem;padding:.45rem 0;border-top:1px solid var(--line)}
+.steps svg{width:1.05rem;height:1.05rem;margin-top:.25rem;fill:none;stroke:var(--soft);stroke-width:1.5}
+.steps .x svg{stroke:var(--main);stroke-width:2.4}
+.steps .id{color:var(--soft);font-variant-numeric:tabular-nums}
+.you{color:var(--accent-ink);font-weight:600}
+aside{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow:auto;border-top:4px solid var(--accent);padding-top:1rem}
+aside ul{list-style:none;padding:0}
+aside>ul>li{padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.96rem;overflow-wrap:break-word}
+.meta{color:var(--soft);font-size:.88rem;margin-top:.25rem}
+aside summary{color:var(--main);font-weight:600;margin-top:.35rem;font-size:.92rem}
+.md{font-size:.93rem}.md>*+*{margin-top:.6rem}.md ul,.md ol{padding-left:1.2rem}.md li+li{margin-top:.35rem}
+.log{margin-top:3.5rem;max-width:52rem}
+.log .bar{margin-bottom:.5rem}
+.entry{border-top:1px solid var(--line)}
+.entry>summary{display:grid;grid-template-columns:8.5rem 1fr;padding:.8rem 0;list-style:none}
+.entry>summary::-webkit-details-marker{display:none}
+.entry time{color:var(--soft)}
+.entry b{font-weight:600}
+.entry:hover b,.stage:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.entry .md{padding:0 0 1.2rem 8.5rem}
+button{font:inherit;color:var(--main);background:none;border:1px solid currentColor;border-radius:6px;padding:.3rem .8rem;cursor:pointer}
+footer{margin-top:3rem;color:var(--soft);font-size:.94rem}
+footer .md{max-width:62ch;margin:.6rem 0 1rem}
+[hidden]{display:none!important}
+@media(max-width:60rem){.cols{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;grid-row:1}}
+@media(max-width:46rem){header{grid-template-columns:1fr}.track{flex-wrap:wrap}.track a{flex:0 0 calc(33.33% - .5rem)}.cells{height:1.8rem}.body{padding-left:1.1rem}.entry>summary{grid-template-columns:1fr}.entry .md{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{aside{position:static;max-height:none}.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#27509b"/><path d="M8 16h16" stroke="#ffb454" stroke-width="3"/><rect x="4" y="11" width="9" height="10" rx="2" fill="#fff"/><rect x="19" y="11" width="9" height="10" rx="2" fill="#fff"/></svg>
+<span>Christos Karagiannis, portfolio</span></div>
+<h1>19<span>of 21 steps done</span></h1>
+<div class="now">The professional site (five pages plus one per project, with architecture diagrams) is live at <a href="https://christos.kondarras.link">https://christos.kondarras.link</a> and on GitHub.
+Open: the degree and certificates need confirming, and the link to KaraChat&#39;s public repo waits for that repo.</div>
+</header>
+<nav class="track" aria-label="Stages">
+<a href="#stage-1" style="--n:5" title="Redesign: 5 of 5"><span class="cells" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span><small><b>1</b>Redesign</small></a>
+<a href="#stage-2" style="--n:3" title="Go live: 3 of 3"><span class="cells" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i></span><small><b>2</b>Go live</small></a>
+<a href="#stage-3" style="--n:4" title="Second version: 4 of 4"><span class="cells" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span><small><b>3</b>Second version</small></a>
+<a href="#stage-4" style="--n:3" title="Freedive version: 3 of 3"><span class="cells" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i></span><small><b>4</b>Freedive version</small></a>
+<a href="#stage-5" style="--n:6" title="Professional site: 4 of 6"><span class="cells" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="next"></i><i class=""></i></span><small><b>5</b>Professional site</small></a>
+</nav>
+<div class="cols">
+<main>
+<h2>Steps</h2>
+<div class="bar"><input type="search" id="q" placeholder="Search steps and log" aria-label="Search steps and log"><label><input type="checkbox" id="left"> Only what's left</label></div>
+<details class="stage done" id="stage-1">
+<summary><span class="num">1</span><strong>Redesign</strong><span class="state">Done, 5/5</span><span class="builds">New look, rolling die, projects, guides</span></summary>
+<div class="body"><p class="note">Done</p><ul class="steps">
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">1.1</span><span>New colours, font and shape; the name that folds into the logo; the page that darkens on the way down</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">1.2</span><span>The 12-sided die, rolled by scrolling on Projects and by a button on the home page</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">1.3</span><span>Six projects, the client ones anonymous</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">1.4</span><span>Guides as a pile of sheets, and the new page transition</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">1.5</span><span>Checks: computer, phone, phone on its side, less motion</span></li>
+</ul></div></details>
+<details class="stage done" id="stage-2">
+<summary><span class="num">2</span><strong>Go live</strong><span class="state">Done, 3/3</span><span class="builds">Approval, old design system, deploy</span></summary>
+<div class="body"><p class="note">Done</p><ul class="steps">
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">2.1</span><span><span class="you">You:</span> Approve the site</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">2.2</span><span><span class="you">You:</span> Decide about the old design system: removed</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">2.3</span><span>Commit and deploy</span></li>
+</ul></div></details>
+<details class="stage done" id="stage-3">
+<summary><span class="num">3</span><strong>Second version</strong><span class="state">Done, 4/4</span><span class="builds">New colours, photo, guides from the projects</span></summary>
+<div class="body"><p class="note">Done</p><ul class="steps">
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">3.1</span><span>New colours: dusk blue and apricot</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">3.2</span><span>The photo as a plain portrait, no pentagon</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">3.3</span><span>Six guides, one lesson from each project, each linking to it</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">3.4</span><span>Commit and deploy</span></li>
+</ul></div></details>
+<details class="stage done" id="stage-4">
+<summary><span class="num">4</span><strong>Freedive version</strong><span class="state">Done, 3/3</span><span class="builds">One page from GitHub, with the six projects</span></summary>
+<div class="body"><p class="note">Done</p><ul class="steps">
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">4.1</span><span>Pull the freedive redesign from GitHub</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">4.2</span><span>Add the six projects; old project links lead to them</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">4.3</span><span>Check in the browser and deploy</span></li>
+</ul></div></details>
+<details class="stage doing isnext" id="stage-5" open>
+<summary><span class="num">5</span><strong>Professional site</strong><span class="state">In progress, 4/6</span><span class="builds">Several pages, transitions, architecture diagrams</span></summary>
+<div class="body"><p class="note">Live, two open details</p><ul class="steps">
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">5.1</span><span>Design approved: recruiters first, several pages, diagrams</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">5.2</span><span>Home and one project page, approved by the user</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">5.3</span><span>Experience, Projects, Guides, About and all six project pages</span></li>
+<li class="x"><svg viewBox="0 0 16 16" role="img" aria-label="Done"><path d="M2 8.5l4 4 8-9"/></svg><span class="id">5.4</span><span>Browser checks, commit, push and deploy</span></li>
+<li class=""><svg viewBox="0 0 16 16" role="img" aria-label="To do"><circle cx="8" cy="8" r="6"/></svg><span class="id">5.5</span><span>Confirm the degree and certificates</span></li>
+<li class=""><svg viewBox="0 0 16 16" role="img" aria-label="To do"><circle cx="8" cy="8" r="6"/></svg><span class="id">5.6</span><span>KaraChat links to its public GitHub repo: replace <code>note</code> with <code>link</code> in <code>src/data.js</code></span></li>
+</ul></div></details>
+<p id="none" role="status" hidden>No step or log entry matches.</p>
+</main>
+<aside aria-label="Waiting for you"><h2>Waiting for you</h2><ul>
+<li><p>Delete the old design system page on claude.ai, if you no longer want it</p><p class="meta">Holds nothing up</p>
+<details><summary>How to do it</summary><div class="md"><p>The folder is gone from the repo, but its page on claude.ai is still there: <a href="https://claude.ai/artifact/WEiRSKh1S9UCgG1MaXYmRo">https://claude.ai/artifact/WEiRSKh1S9UCgG1MaXYmRo</a>.
+Delete it if you no longer want it, or tell Claude to.</p>
+</div></details></li>
+<li><p>Confirm the degree and certificates to show</p><p class="meta">Needed for 5.5</p>
+<details><summary>How to do it</summary><div class="md"><p>Tell Claude the exact title of your degree and the full list of certificates to show. The site shows what the CV says until then.</p>
+</div></details></li>
+<li><p>Publish the clean public copy of KaraChat</p><p class="meta">Needed for 5.6</p>
+<details><summary>How to do it</summary><div class="md"><p>When its public repo is on GitHub, send Claude the address. The KaraChat project on the site will then link to it.</p>
+</div></details></li>
+</ul></aside>
+</div>
+<section class="log"><div class="bar"><h2>Log</h2><button type="button" id="all">Open all</button></div>
+<details class="entry" open><summary><time datetime="2026-12-31">31 December</time><b>The professional site is live</b></summary><div class="md"><p>The user found the freedive not professional enough and didn&#39;t want a single page. The new site is for recruiters: facts first, Download CV on
+every page, an architecture diagram for each project. All earlier content is kept; where versions disagreed, the CV won.</p>
+</div></details>
+<details class="entry"><summary><time datetime="2026-12-31">31 December</time><b>The freedive version is live</b></summary><div class="md"><p>It came from GitHub and replaces the dusk blue version. Added the six projects, and kept the phone menu on one row by hiding &quot;Now&quot; there.
+Checked in the browser at computer, tablet and phone sizes before the deploy; the live files match the build.</p>
+</div></details>
+<details class="entry"><summary><time datetime="2026-12-29">29 December</time><b>Second version is live</b></summary><div class="md"><p>Committed and deployed, then checked on the live site at computer and phone size.</p>
+</div></details>
+<details class="entry"><summary><time datetime="2026-12-29">29 December</time><b>New colours, photo and guides</b></summary><div class="md"><p>The user didn&#39;t like the beet colours or the pentagon around the photo. The guides are now lessons from the six projects. KaraChat&#39;s repo
+is still private, so the site says the code is going public, without a link.</p>
+</div></details>
+<details class="entry"><summary><time datetime="2026-12-29">29 December</time><b>New design is live</b></summary><div class="md"><p>Approved, committed and deployed. The old design system folder is gone from the repo.</p>
+</div></details>
+<details class="entry"><summary><time datetime="2026-12-29">29 December</time><b>New design and six projects</b></summary><div class="md"><p>Replaced the green &quot;Schematic&quot; look and its terminals with beet and sprout, a rolling die and a new structure for every page. Added the
+projects. The projects made for clients carry no names, places or links, because this repo is public too.</p>
+</div></details>
+</section>
+<footer><details><summary>What Claude does when you say "continue"</summary><div class="md"><ol>
+<li>Read <strong>Now</strong> and <strong>Waiting for the user</strong>.</li>
+<li>Do the next open step that isn&#39;t marked (you).</li>
+<li>Update this file, then run <code>npm run progress</code>.</li>
+</ol>
+<p>Always ask before committing, pushing or deploying.</p>
+</div></details></footer>
+</div>
+<script>
+const $ = (s, r = document) => [...r.querySelectorAll(s)], q = document.getElementById("q"), left = document.getElementById("left"), all = document.getElementById("all");
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const stages = $(".stage"), entries = $(".entry"), before = new Map([...stages, ...entries].map((d) => [d, d.open]));
+let filtering = false;
+function filter() {
+  const t = plain(q.value.trim()), on = !!t || left.checked;
+  if (on && !filtering) for (const d of before.keys()) before.set(d, d.open);
+  let shown = 0;
+  for (const s of stages) {
+    const whole = !t || plain(s.querySelector("summary").textContent).includes(t);
+    let n = 0;
+    for (const li of $(".steps li", s)) {
+      li.hidden = (left.checked && li.classList.contains("x")) || !(whole || plain(li.textContent).includes(t));
+      if (!li.hidden) n++;
+    }
+    s.hidden = !n; shown += n; s.open = on ? n > 0 : before.get(s);
+  }
+  for (const e of entries) {
+    e.hidden = !!t && !plain(e.textContent).includes(t);
+    if (t && !e.hidden) shown++;
+    e.open = t ? !e.hidden : before.get(e);
+  }
+  filtering = on;
+  document.getElementById("none").hidden = shown > 0;
+}
+q.addEventListener("input", filter);
+left.addEventListener("change", filter);
+all.addEventListener("click", () => {
+  const open = entries.some((e) => !e.open);
+  for (const e of entries) e.open = open;
+  all.textContent = open ? "Close all" : "Open all";
+});
+function go(hash) {
+  const s = /^#stage-\d+$/.test(hash) && document.querySelector(hash);
+  if (!s) return;
+  if (s.hidden) { q.value = ""; left.checked = false; filter(); }
+  s.open = true; s.scrollIntoView();
+}
+for (const a of $(".track a")) a.addEventListener("click", () => go(a.hash));
+go(location.hash);
+</script>
+</body>
+</html>
